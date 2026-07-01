@@ -1,0 +1,70 @@
+defaults:
+    # --- Environment ---
+    distribution_type: cyl2_body72_wake128
+    horizon: 300
+    second_cylinder_x: 0.0
+    second_cylinder_y: 3.0
+    save_state: false
+    data_save_path: ./data
+    n_env: 60
+    n_stack: 60
+
+    # --- SAC hyperparameters ---
+    batch_size: 128
+    update_iterations: 48
+    replay_buffer_size: 1000000
+    auto_entropy: true
+    ent_coef: auto_0.01
+    target_entropy: auto
+    gamma: 0.99
+    soft_tau: 0.005
+    critic_target_update_frequency: 1
+    learning_rate: 0.0001
+    hidden_dim: "512|512|512"
+
+    # --- Normalisation / frame stacking ---
+    use_vecnormalize: false
+    vecnormalize_gamma: 0.99
+
+    # --- Logging / checkpointing ---
+    max_episodes: 10000
+    save_interval: 50
+    seed: 0
+    model_dir: ./model/flow
+    log_dir: ./log/flow
+    tb_log_every: 1
+
+    # --- Informed (student-teacher) params ---
+    informed_params:
+        encoder_latent_dim: 32
+        encoder_hidden_dim: 512
+        rep_gradient_steps: 136
+        rep_lr: 0.0001
+        rep_weight_decay: 0.0
+        rep_batch_size: 128
+
+
+tasks:
+
+    - name: cyl2_y3_drag
+      distribution_type: cyl2_body72_wake128
+      horizon: 300
+      second_cylinder_x: 0.0
+      second_cylinder_y: 3.0
+      # body probes (0-71) + appended actions (200-203), excluding wake probes (72-199)
+      informed_obs_indices: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,200,201,202,203]
+      n_stack: 60
+      encoder_latent_dim: 32
+      rep_gradient_steps: 136
+
+    - name: cyl2_y2_drag
+      distribution_type: cyl2_body72_wake128
+      horizon: 300
+      second_cylinder_x: 0.0
+      second_cylinder_y: 2.0
+      # body probes (0-71) + appended actions (200-203), excluding wake probes (72-199)
+      informed_obs_indices: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,200,201,202,203]
+      informed_obs_indices: [10,19,46,55,200,201,202,203]
+      n_stack: 60
+      encoder_latent_dim: 32
+      rep_gradient_steps: 136

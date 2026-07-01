@@ -1,0 +1,19 @@
+# Exclude test results folder
+test/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Logs and saved models (usually large)
+log/
+model/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
